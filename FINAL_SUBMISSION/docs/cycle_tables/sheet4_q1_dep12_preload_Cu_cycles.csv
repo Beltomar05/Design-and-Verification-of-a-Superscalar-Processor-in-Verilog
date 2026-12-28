@@ -1,0 +1,13 @@
+Cycle,Issue_Lane_0,Issue_Lane_1,Int_ALU0,Int_ALU1,FP_ALU,Load_Store,Stall_Reason,Branch_Flush,Completion_Order,Notes,Dispatched,Committed
+1,,,,,,,,0,,issue lanes = units (OoO),,
+2,,,,,,,,0,,issue lanes = units (OoO),"I1 ADD R4, R4, R7; I2 FADD F5, F14, F11",
+3,,,"I1 ADD R4, R4, R7",,"I2 FADD F5, F14, F11",,,0,,issue lanes = units (OoO),"I3 MULI R2, R4, 2; I4 ADDI R5, R2, -3",
+4,,,"I3 MULI R2, R4, 2",,,,,0,"I1 ADD R4, R4, R7; I2 FADD F5, F14, F11",issue lanes = units (OoO),"I5 FADD F10, F5, F7; I6 ADDI R3, R4, -5",
+5,,,"I4 ADDI R5, R2, -3","I6 ADDI R3, R4, -5","I5 FADD F10, F5, F7",,,0,"I3 MULI R2, R4, 2",issue lanes = units (OoO),"I7 ADD R15, R3, R1; I8 FMUL F12, F10, F5","I1 ADD R4, R4, R7; I2 FADD F5, F14, F11"
+6,,,"I7 ADD R15, R3, R1",,"I8 FMUL F12, F10, F5",,,0,"I4 ADDI R5, R2, -3; I6 ADDI R3, R4, -5; I5 FADD F10, F5, F7",issue lanes = units (OoO),"I9 ADD R10, R15, R9; I10 ADD R6, R10, R9","I3 MULI R2, R4, 2"
+7,,,"I9 ADD R10, R15, R9",,,,,0,"I7 ADD R15, R3, R1; I8 FMUL F12, F10, F5",issue lanes = units (OoO),"I11 ADDI R8, R14, 8; I12 ADDI R12, R8, -1","I4 ADDI R5, R2, -3; I5 FADD F10, F5, F7"
+8,,,"I10 ADD R6, R10, R9","I11 ADDI R8, R14, 8",,,,0,"I9 ADD R10, R15, R9",issue lanes = units (OoO),HALT,"I6 ADDI R3, R4, -5; I7 ADD R15, R3, R1"
+9,,,"I12 ADDI R12, R8, -1",,,,,0,"I10 ADD R6, R10, R9; I11 ADDI R8, R14, 8",issue lanes = units (OoO),,"I8 FMUL F12, F10, F5; I9 ADD R10, R15, R9"
+10,,,,,,,,0,"I12 ADDI R12, R8, -1",issue lanes = units (OoO),,"I10 ADD R6, R10, R9; I11 ADDI R8, R14, 8"
+11,,,,,,,,0,,issue lanes = units (OoO),,"I12 ADDI R12, R8, -1"
+12,,,,,,,,0,,issue lanes = units (OoO),,HALT

@@ -1,0 +1,97 @@
+VCD info: dumpfile dump.vcd opened for output.
+
+[1] array64_plain
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=394 instr=323 IPC=0.820  PASS
+  Policy C (unit latency, 4 ALUs) cycles=202 instr=323 IPC=1.599  PASS
+
+[2] array64_unroll2
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=235 instr=259 IPC=1.102  PASS
+  Policy C (unit latency, 4 ALUs) cycles=140 instr=259 IPC=1.850  PASS
+
+[3] array64_unroll4
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=174 instr=227 IPC=1.305  PASS
+  Policy C (unit latency, 4 ALUs) cycles=172 instr=227 IPC=1.320  PASS
+
+[4] bubble_sort_lec_renamed
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=494 instr=524 IPC=1.061  PASS
+  Policy C (unit latency, 4 ALUs) cycles=460 instr=524 IPC=1.139  PASS
+
+[5] bubble_sort_lec_unrenamed
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=494 instr=524 IPC=1.061  PASS
+  Policy C (unit latency, 4 ALUs) cycles=460 instr=524 IPC=1.139  PASS
+
+[6] policy_b_mixed_latency
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=18 instr=15 IPC=0.833  PASS
+  Policy C (unit latency, 4 ALUs) cycles=15 instr=15 IPC=1.000  PASS
+
+[7] sheet4_q1_dep12
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=26 instr=21 IPC=0.808  PASS
+  Policy C (unit latency, 4 ALUs) cycles=20 instr=21 IPC=1.050  PASS
+
+[8] sheet4_q2_rename8_after
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=16 instr=14 IPC=0.875  PASS
+  Policy C (unit latency, 4 ALUs) cycles=15 instr=14 IPC=0.933  PASS
+
+[9] sheet4_q2_rename8_before
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=16 instr=14 IPC=0.875  PASS
+  Policy C (unit latency, 4 ALUs) cycles=15 instr=14 IPC=0.933  PASS
+
+[10] test_01_RAW_dependency
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=17 instr=10 IPC=0.588  PASS
+  Policy C (unit latency, 4 ALUs) cycles=12 instr=10 IPC=0.833  PASS
+
+[11] test_02_WAR_dependency
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=20 instr=15 IPC=0.750  PASS
+  Policy C (unit latency, 4 ALUs) cycles=15 instr=15 IPC=1.000  PASS
+
+[12] test_03_WAW_dependency
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=18 instr=16 IPC=0.889  PASS
+  Policy C (unit latency, 4 ALUs) cycles=15 instr=16 IPC=1.067  PASS
+
+[13] test_04_back_to_back_dependent_ops
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=22 instr=17 IPC=0.773  PASS
+  Policy C (unit latency, 4 ALUs) cycles=22 instr=17 IPC=0.773  PASS
+
+[14] test_05_dual_integer_ALU_issue
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=13 instr=16 IPC=1.231  PASS
+  Policy C (unit latency, 4 ALUs) cycles=13 instr=16 IPC=1.231  PASS
+
+[15] test_06_functional_unit_conflict
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=21 instr=18 IPC=0.857  PASS
+  Policy C (unit latency, 4 ALUs) cycles=19 instr=18 IPC=0.947  PASS
+
+[16] test_07_load_store_sequence
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=23 instr=16 IPC=0.696  PASS
+  Policy C (unit latency, 4 ALUs) cycles=22 instr=16 IPC=0.727  PASS
+
+[17] test_08_branch_taken_and_flush
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=34 instr=17 IPC=0.500  PASS
+  Policy C (unit latency, 4 ALUs) cycles=34 instr=17 IPC=0.500  PASS
+
+[18] test_09_branch_not_taken
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=13 instr=12 IPC=0.923  PASS
+  Policy C (unit latency, 4 ALUs) cycles=12 instr=12 IPC=1.000  PASS
+
+[19] test_10_HALT_and_pipeline_drain
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=21 instr=8 IPC=0.381  PASS
+  Policy C (unit latency, 4 ALUs) cycles=15 instr=8 IPC=0.533  PASS
+
+[20] test_11_r0_hardwired
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=20 instr=11 IPC=0.550  PASS
+  Policy C (unit latency, 4 ALUs) cycles=18 instr=11 IPC=0.611  PASS
+
+[21] test_12_mispredict_both_ways
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=27 instr=17 IPC=0.630  PASS
+  Policy C (unit latency, 4 ALUs) cycles=27 instr=17 IPC=0.630  PASS
+
+[22] test_13_fp_edge_cases
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=23 instr=16 IPC=0.696  PASS
+  Policy C (unit latency, 4 ALUs) cycles=18 instr=16 IPC=0.889  PASS
+
+[23] test_14_window_pressure
+  Policy C (ALU1/LD2/FP3, 2 ALUs) cycles=26 instr=20 IPC=0.769  PASS
+  Policy C (unit latency, 4 ALUs) cycles=20 instr=20 IPC=1.000  PASS
+
+M3 POLICY C SUMMARY: 23/23 programs PASSED (each on 2 configurations)
+ALL TESTS PASSED
+eda_playground_m3_testbench.v:1284: $finish called at 22336000 (1ps)
