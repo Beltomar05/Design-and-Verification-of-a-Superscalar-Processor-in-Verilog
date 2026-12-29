@@ -37,10 +37,10 @@ module tb_prog;
     wire        halted;
     wire [31:0] cyc, ret;
     integer     fd, tfd, i, max_cycles, n;
-    reg [1023:0] fname;
+    reg [4095:0] fname;
     reg [31:0]  preg [0:31];
     reg         have_regs, have_d;
-    reg [1023:0] dname;
+    reg [4095:0] dname;
 
     generate
         if (CORE == 0) begin : g_core
@@ -53,7 +53,7 @@ module tb_prog;
             task mem_clear;
                 for (i = 0; i < 1024; i = i + 1) begin dut.u_imem.mem[i] = 32'h0; dut.u_dmem.mem[i] = 32'h0; end
             endtask
-            task mem_load(input reg [1023:0] fi, input reg [1023:0] fd_, input reg have_d);
+            task mem_load(input reg [4095:0] fi, input reg [4095:0] fd_, input reg have_d);
                 begin
                     $readmemh(fi, dut.u_imem.mem);
                     if (have_d) $readmemh(fd_, dut.u_dmem.mem);
@@ -103,7 +103,7 @@ module tb_prog;
             task mem_clear;
                 for (i = 0; i < 1024; i = i + 1) begin dut.u_imem.mem[i] = 32'h0; dut.u_dmem.mem[i] = 32'h0; end
             endtask
-            task mem_load(input reg [1023:0] fi, input reg [1023:0] fd_, input reg have_d);
+            task mem_load(input reg [4095:0] fi, input reg [4095:0] fd_, input reg have_d);
                 begin
                     $readmemh(fi, dut.u_imem.mem);
                     if (have_d) $readmemh(fd_, dut.u_dmem.mem);
@@ -146,7 +146,7 @@ module tb_prog;
             task mem_clear;
                 for (i = 0; i < 1024; i = i + 1) begin dut.g_pol.cpu.u_imem.mem[i] = 32'h0; dut.g_pol.cpu.u_dmem.mem[i] = 32'h0; end
             endtask
-            task mem_load(input reg [1023:0] fi, input reg [1023:0] fd_, input reg have_d);
+            task mem_load(input reg [4095:0] fi, input reg [4095:0] fd_, input reg have_d);
                 begin
                     $readmemh(fi, dut.g_pol.cpu.u_imem.mem);
                     if (have_d) $readmemh(fd_, dut.g_pol.cpu.u_dmem.mem);
@@ -181,7 +181,7 @@ module tb_prog;
             task mem_clear;
                 for (i = 0; i < 1024; i = i + 1) begin dut.g_pol.cpu.u_imem.mem[i] = 32'h0; dut.g_pol.cpu.u_dmem.mem[i] = 32'h0; end
             endtask
-            task mem_load(input reg [1023:0] fi, input reg [1023:0] fd_, input reg have_d);
+            task mem_load(input reg [4095:0] fi, input reg [4095:0] fd_, input reg have_d);
                 begin
                     $readmemh(fi, dut.g_pol.cpu.u_imem.mem);
                     if (have_d) $readmemh(fd_, dut.g_pol.cpu.u_dmem.mem);
@@ -209,7 +209,7 @@ module tb_prog;
             task mem_clear;
                 for (i = 0; i < 1024; i = i + 1) begin dut.u_imem.mem[i] = 32'h0; dut.u_dmem.mem[i] = 32'h0; end
             endtask
-            task mem_load(input reg [1023:0] fi, input reg [1023:0] fd_, input reg have_d);
+            task mem_load(input reg [4095:0] fi, input reg [4095:0] fd_, input reg have_d);
                 begin
                     $readmemh(fi, dut.u_imem.mem);
                     if (have_d) $readmemh(fd_, dut.u_dmem.mem);
