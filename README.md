@@ -1,38 +1,42 @@
-# ECE447 — Superscalar Processor Project Workspace
+# ECE447 Superscalar Processor — Final Submission
 
-This workspace is organized around the **four milestones in the ECE447 course project PDF**. Each milestone has its own task checklist and an `outputs/` folder for actual Verilog RTL, testbenches, waveforms, tables, and documentation.
-
-## Milestone map
-
-| Milestone | Required work | Main outputs |
-|---|---|---|
-| M1 — Specification and scalar baseline (`VERIFIED`) | Define ISA and register conventions; draw target block diagram; implement and verify single-issue five-stage pipeline | `M1_SUBMISSION/` (45 files) + `ECE447_M1_SUBMISSION.zip` |
-| M2 — Dual-issue in-order superscalar (`VERIFIED in RTL simulation`) | Fetch/decode up to two instructions; pair dependency and resource checks; 2 Int ALUs, 1 FP ALU, 1 LSU; Policies A and B | Working design, test programs, waveforms, cycle-by-cycle tables |
-| M3 — Register renaming and out-of-order issue (`VERIFIED in RTL simulation`) | RAT, physical registers, instruction window/reservation stations, wakeup/select, in-order commit, Policy C | Working design, WAR/WAW-removal evidence, golden-model correctness tests |
-| M4 — Evaluation, demo, and report (`results done; report/PPTX/demo to do`) | Run benchmarks under all three policies; collect metrics; analyze; prepare final report and live demo | Results tables/charts, final PDF report, 15-minute presentation/demo, final code |
-
-## Where to work
-
-- `M1_Specification_and_Scalar_Baseline/` (frozen verified M1 + `M1_SUBMISSION/`)
-- `M2_Dual_Issue_In_Order_Superscalar/`
-- `M3_Register_Renaming_and_Out_of_Order/`
-- `M4_Evaluation_Demo_and_Report/`
-- `SHARED_Mandatory_Test_Programs/` — course materials, benchmark sources (`programs/`), directed tests, random tests, and the shared regression (`regression/`).
-- `FINAL_SUBMISSION/` — clean consolidated structure for the final hand-in.
-- `M1_DEVELOPMENT_ARCHIVE/` — archived superseded drafts, starter templates, and `TEAM_SPLIT.md`.
-
-## Run everything
+Dual-issue superscalar processor for the ECE447-RISC32 ISA in Verilog, with three
+selectable issue/completion policies, a self-checking regression against a Python golden
+model, and the performance evaluation. Built by `../make_final_submission.py` from the
+milestone folders (re-run it after any change).
 
 ```text
-python SHARED_Mandatory_Test_Programs/regression/regress.py -s all -c all   # full regression, one command
-python M4_Evaluation_Demo_and_Report/outputs/scripts/perf.py                # performance tables + charts
+FINAL_SUBMISSION/
+├── rtl/m1/          5-stage scalar baseline (Milestone 1, frozen) + shared decoder, ALUs, FPU, memories
+├── rtl/m2/          dual-issue in-order core, Policy A / B (superscalar_cpu_m2.v, POLICY parameter)
+├── rtl/m3/          out-of-order core, Policy C (superscalar_cpu_m3.v) and
+│                    superscalar_top.v  <- single top level, POLICY = 0 (A), 1 (B), 2 (C)
+├── tb/              tb_prog.v (runs any program on any core), tb_scalar_cpu.v (M1), tb_superscalar_m2.v (M2)
+├── programs/        9 mandatory benchmarks (*.s), preloaded/ (Sheet 4 timed with operands ready),
+│                    directed/ (14 directed tests + descriptions), random/ (100 random programs)
+├── scripts/         regress.py (regression), asm_and_sim.py (assembler + golden ISS, unchanged M1 copy),
+│                    gen_random.py, pipetable.py (cycle tables), perf.py (metrics + charts)
+├── simulation/      EDA Playground bundles (design + testbench) and logs for M1, M2, M3
+└── docs/            design/, benchmarks/, cycle_tables/, performance/, demo/, REQUIREMENTS_TRACEABILITY.md,
+                     report PDF and slides
 ```
-(or `make regress-all` / `make perf` from `FINAL_SUBMISSION/`). What changed on 26 Dec 2026: [`CHANGES_FOR_REVIEW.md`](CHANGES_FOR_REVIEW.md).
 
-## Git workflow
+## Run
 
-Six members, feature branches, milestone tags. See [`GIT_WORKFLOW.md`](GIT_WORKFLOW.md).
+Needs Icarus Verilog 12 (`winget install --id IcarusVerilog.IcarusVerilog` on Windows) and
+Python 3 (+ `pip install matplotlib` for the charts). From this folder:
 
-## Source of truth
+| make target | same command without make | what it does |
+|---|---|---|
+| `make regress-all` | `python scripts/regress.py -s all -c all` | **full regression, one command**: 126 programs × 18 configurations, each compared with the golden model |
+| `make regress` | `python scripts/regress.py` | benchmarks + directed + preloaded on M1, A, B, C |
+| `make top` | `python scripts/regress.py -c TA TB TC` | the same programs through `superscalar_top.v` with POLICY 0, 1, 2 |
+| `make m1` / `m2` / `m3` | see `Makefile` | milestone testbenches (7, 9 and 23 programs) |
+| `make perf` | `python scripts/perf.py` | CPI, IPC, speed-up, stalls, FU utilisation, sweeps → `docs/performance/` |
+| `make tables` | see `Makefile` | cycle-by-cycle tables → `docs/cycle_tables/` |
 
-`ECE447_Project_Specification.pdf` and the official course materials under `SHARED_Mandatory_Test_Programs/course_sheet_programs/` are the authoritative references. Never mark an item `VERIFIED` without reproducible simulation evidence.
+Configuration names: `S` = M1 scalar, `A`/`B` = Policy A/B, `C` = Policy C, suffix `u` = all
+latencies 1 (Sheet 4 mode), `C_alu1/C_alu4` = 1 or 4 integer ALUs, `C_win4/C_win16` = window,
+`C_rob8/C_rob32` = reorder buffer, `C_nt` = not-taken prediction, `TA/TB/TC` = top level.
+
+Last verified on 28 December 2026 from a clean copy: 2268/2268 PASS.

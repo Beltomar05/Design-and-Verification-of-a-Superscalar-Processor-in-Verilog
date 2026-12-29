@@ -1,9 +1,0 @@
-Cycle,Issue_Lane_0,Issue_Lane_1,Int_ALU0,Int_ALU1,FP_ALU,Load_Store,Stall_Reason,Branch_Flush,Completion_Order,Notes
-1,,,,,,,,0,,
-2,"I1 ADDI R5, R1, 3",,"I1 ADDI R5, R1, 3",,,,data,0,"I1 ADDI R5, R1, 3",
-3,"I2 ADDI R7, R5, 1",,"I2 ADDI R7, R5, 1",,,,data,0,"I2 ADDI R7, R5, 1",
-4,"I3 ADD R8, R4, R7","I4 MULI R7, R3, 2","I3 ADD R8, R4, R7","I4 MULI R7, R3, 2",,,,0,"I3 ADD R8, R4, R7; I4 MULI R7, R3, 2",
-5,"I5 ADDI R11, R1, 7",,"I5 ADDI R11, R1, 7",,,,data,0,"I5 ADDI R11, R1, 7",
-6,"I6 ADD R12, R11, R10",,"I6 ADD R12, R11, R10",,,,data,0,"I6 ADD R12, R11, R10",
-7,"I7 ADD R6, R12, R7","I8 ADDI R4, R2, 66","I7 ADD R6, R12, R7","I8 ADDI R4, R2, 66",,,,0,"I7 ADD R6, R12, R7; I8 ADDI R4, R2, 66",
-8,,,,,,,,0,,
